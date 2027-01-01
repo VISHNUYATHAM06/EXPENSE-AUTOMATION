@@ -15,7 +15,7 @@ cd /home/ec2-user/
 mkdir -p shell_logs
 cd /home/ec2-user/EXPENSE-AUTOMATION/
 
-if ( $USERID -ne 0 ); then &>> $LOGS_FILE
+if [ $USERID -ne 0 ]; then &>> $LOGS_FILE
     echo -e "$TIMESTAMP $R [ACCESS DENIED] $N PLEASE RUN THIS IN $R ROOT $N ACCESS !!!"
     exit 1
 else
