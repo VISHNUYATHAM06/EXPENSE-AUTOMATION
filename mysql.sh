@@ -26,7 +26,7 @@ read -r -p "SELECT INSTANCE TYPE [NEW/OLD] (N/O): " ins
 
 if [ "$ins" == "N" ]; then
     echo -e "$TIMESTAMP ENTER DETAILS FOR NEW $B INSTANCE $N"
-    source ./home/ec2-user/shell-practice/instance.sh
+    source ./instance.sh
     INSTANCE
 
     elif 
