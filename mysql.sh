@@ -8,9 +8,11 @@ B="\e[34m"
 N="\e[0m"
 LOGS_DIR=/home/ec2-user/shell_logs
 LOGS_FILE="$LOGS_DIR/$0.log"
-TIME_STAMP=$(date "+%Y-%m-%d H%:M%:%S")
+TIMESTAMP=$(date "+%Y-%m-%d H%:M%:%S")
 
+cd /home/ec2-user/
 mkdir -p shell_logs
+cd /home/ec2-user/EXPENSE-AUTOMATION/
 
 if ( $USER_ID -ne 0 ); then &>> $LOGS_FILE
     echo -e "$TIMESTAMP $R [ACCESS DENIED] $N PLEASE RUN THIS IN $R ROOT $N ACCESS !!!"
