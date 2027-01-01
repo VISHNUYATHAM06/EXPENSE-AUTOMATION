@@ -22,15 +22,18 @@ else
     echo -e "$TIMESTAMP RUNNING $B SERVICE $N !! "
 fi
 #launching instance
-read -r -p "SELECT INSTANCE TYPE (NEW/OLD): " ins
+read -r -p "SELECT INSTANCE TYPE [NEW/OLD] (N/O): " ins
 
-if [ "$ins" == "NEW" ]; then
-    echo "new"
+if [ "$ins" == "N" ]; then
+    echo "$TIMESTAMP ENTER DETAILS FOR NEW $B INSTANCE $N"
+    source ./home/ec2-user/shell-practice/instance.sh
+    INSTANCE
+
     elif 
-    [ "$ins" == "OLD" ]; then
+    [ "$ins" == "O" ]; then
     echo "OLD"
     else
-    echo "wrong INPUT"
+    echo "WRONG INPUT"
     exit 1
 fi
 
