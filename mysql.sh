@@ -12,7 +12,7 @@ TIME_STAMP=$(date "+%Y-%m-%d H%:M%:%S")
 
 mkdir -p shell_logs
 
-if ( $USER_ID -ne 0 ); then
+if ( $USER_ID -ne 0 ); then &>> $LOGS_FILE
     echo -e "$TIMESTAMP $R [ACCESS DENIED] $N PLEASE RUN THIS IN $R ROOT $N ACCESS !!!"
     exit 1
 else
