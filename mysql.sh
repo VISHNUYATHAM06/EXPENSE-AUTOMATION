@@ -39,7 +39,7 @@ if [ "$ins" == "N" ]; then
 --security-groups "$sg" \
 --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=$name}]" \
 --query 'Instances[0].InstanceId' \
---output text | tee >>& $LOGS_FILE
+--output text 
 
     elif 
     [ "$ins" == "O" ]; then
