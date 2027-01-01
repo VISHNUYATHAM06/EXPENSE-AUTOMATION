@@ -23,7 +23,7 @@ else
 fi
 
 echo -e "$TIMESTAMP CHECKING WEATHER YOU HAVE $Y PERMISSION $N OR NOT"
-    aws ec2 sts get-caller-identity &>> $LOGS_FILE
+    aws sts get-caller-identity &>> $LOGS_FILE
     if [ $? -ne 0 ]; then
         echo -e "$TIMESTAM PLEASE CONFIGURE $Y AWS $N BEFORE RUNNING $B SCRIPT $N "
         exit 1
