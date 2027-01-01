@@ -26,6 +26,9 @@ read -r -p "SELECT INSTANCE TYPE (NEW/OLD): " ins
 
 if [ "$ins" == "NEW" ]; then
     echo "new"
+    elif 
+    [ "$ins" == "OLD" ]; then
+    echo "OLD"
     else
     echo "wrong INPUT"
     exit 1
