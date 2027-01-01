@@ -24,7 +24,7 @@ fi
 #launching instance
 read -r -p "SELECT INSTANCE TYPE (NEW/OLD): " ins
 
-if [ "$ins" in "NEW" ]; then
+if [ "$ins" -eq "NEW" ]; then
     echo "new"
     else
     echo "wrong INPUT"
