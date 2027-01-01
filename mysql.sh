@@ -19,5 +19,19 @@ if [ $USERID -ne 0 ]; then &>> $LOGS_FILE
     echo -e "$TIMESTAMP $R [ACCESS DENIED] $N PLEASE RUN THIS IN $R ROOT $N ACCESS !!!"
     exit 1
 else
-    echo -e "$TIMESTAMP RUNNING $B SERVICE $Y PLEASE WAIT $N !! "
+    echo -e "$TIMESTAMP RUNNING $B SERVICE $N !! "
 fi
+#launching instance
+read -r -p "SELECT INSTANCE TYPE (NEW/OLD): " ins
+
+if [ $? == "NEW"]; then
+    echo "new"
+    elif [ $? == "OLD"]; then
+    echo "OLD"
+    else
+    echo "wrong INPUT"
+    exit 1
+fi
+
+echo "done"
+#aws ec2 describe-instances --query "Reservations[].Instances[].[InstanceId,State.Name]" --output table 
