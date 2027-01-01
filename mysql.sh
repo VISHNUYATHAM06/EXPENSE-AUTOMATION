@@ -10,6 +10,8 @@ LOGS_DIR=/home/ec2-user/shell_logs
 LOGS_FILE="$LOGS_DIR/$0.log"
 TIME_STAMP=$(date "+%Y-%m-%d H%:M%:%S")
 
+mkdir -p shell_logs
+
 if ( $USER_ID -ne 0 ); then
     echo -e "$TIMESTAMP $R [ACCESS DENIED] $N PLEASE RUN THIS IN $R ROOT $N ACCESS !!!"
     exit 1
