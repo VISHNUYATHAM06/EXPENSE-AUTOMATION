@@ -15,7 +15,7 @@ cd /home/ec2-user/
 mkdir -p shell_logs
 cd /home/ec2-user/EXPENSE-AUTOMATION/
 
-if [ $USERID -ne 0 ]; then &>> $LOGS_FILE
+if [ $USERID -ne 0 ]; then
     echo -e "$TIMESTAMP $R [ACCESS DENIED] $N PLEASE RUN THIS IN $R ROOT $N ACCESS !!!"
     exit 1
 else
@@ -24,9 +24,9 @@ fi
 #launching instance
 read -r -p "SELECT INSTANCE TYPE (NEW/OLD): " ins
 
-if [ "$ins" in "NEW"]; then
+if [[ "$ins" in "NEW" ]]; then
     echo "new"
-    elif [ "$ins" in "OLD"]; then
+    elif [[ "$ins" in "OLD" ]]; then
     echo "OLD"
     else
     echo "wrong INPUT"
