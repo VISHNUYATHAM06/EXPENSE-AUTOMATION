@@ -22,7 +22,7 @@ aws sts get-caller-identity &>> $LOGS_FILE
         echo -e "$TIMESTAM PLEASE CONFIGURE $Y AWS $N BEFORE RUNNING $B SCRIPT $N "
         exit 1
     else
-        echo -e "$TIMESTAMP AWS CONFIGURED ENTER DETAILS FOR NEW $B INSTANCE $N"
+        echo -e "$TIMESTAMP AWS CONFIGURED ENTER DETAILS TO CREATE $B INSTANCE $N"
     fi
 #launching instance
 read -r -p "SELECT START INSTANCE TYPE [NEW/OLD] (N/O): " ins
