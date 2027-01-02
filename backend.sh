@@ -46,7 +46,7 @@ exit 1
 fi
 echo -e "$TIMESTAMP $Y LOADING $B DATABASE $N SCHEMA"
 rm -r -f /etc/systemd/system/backend.service
-mv backend.service /etc/systemd/system/
+sudo mv backend.service /etc/systemd/system/backend.service
 echo -e "$TIMESTAMP INSTALLING $B MYSQL $N"
  dnf install mysql -y &>> $LOGS_FILE
 mysql -h db.vishnuyatham.online -u root -pExpenseApp@1 < /app/schema/backend.sql
@@ -55,3 +55,4 @@ systemctl daemon-reload
 systemctl enable backend
 systemctl start backend
 
+curl http://localhost:8080/health
