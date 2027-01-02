@@ -52,7 +52,7 @@ fi
 echo -e "$TIMESTAMP $Y LOADING $B DATABASE $N SCHEMA"
 sudo rm -r -f /etc/systemd/system/backend.service
 cd /home/ec2-user/EXPENSE-AUTOMATION/ || exit 1
-sudo mv backend.service /etc/systemd/system/backend.service
+sudo mv backend.service /etc/systemd/system/
 cd /app
 echo -e "$TIMESTAMP INSTALLING $B MYSQL $N"
  dnf install mysql -y &>> $LOGS_FILE
