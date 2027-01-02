@@ -1,5 +1,5 @@
 #!/bin/bash
-
+USERID=$( id -u)
 LOGS_DIR=/home/ec2-user/shell_logs
 LOGS_FILE="$LOGS_DIR/$(basename "$0").log"
 TIMESTAMP=$(date "+%Y-%m-%d %H:%M:%S")
@@ -13,7 +13,7 @@ N="\e[0m"
 cd /home/ec2-user/
 mkdir -p shell_logs
 
-if [ $USERID -eq 0 ]; then
+ if [ $USERID -eq 0 ]; then
     echo -e "$TIMESTAMP $B SCRIPT $N IS $Y RUNNING $N"
 else
     echo -e "$TIMESTAMP RUN THIS SCRIPT IN $R ROOT $N ACCESS"
