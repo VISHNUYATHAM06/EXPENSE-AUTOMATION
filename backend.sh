@@ -1,0 +1,53 @@
+#!/bin/bash
+
+USERID=$( id -u)
+LOGS_DIR=/home/ec2-user/shell_logs
+LOGS_FILE="$LOGS_DIR/$(basename "$0").log"
+TIMESTAMP=$(date "+%Y-%m-%d %H:%M:%S")
+
+R="\e[31m"
+G="\e[32m"
+Y="\e[33m"
+B="\e[34m"
+N="\e[0m"
+
+if [ $USERID -eq 0 ]; then
+    echo -e "$TIMESTAMP $B SCRIPT $N IS $Y RUNNING $N"
+else
+    echo -e "$TIMESTAMP RUN THIS SCRIPT IN $R ROOT $N ACCESS"
+    exit 1
+fi
+echo -e "$TIMESTAMP INSTALLING $B NODEJS $Y VERSION $N :20 "
+dnf module disable nodejs -y &>> $LOGS_FILE
+dnf module enable nodejs:20 -y &>> $LOGS_FILE
+dnf install nodejs -y &>> $LOGS_FILE
+node -v
+echo -e "$TIMESTAMP $B NODEJS $Y INSTALLED $G SUCCESSFULLY $N"
+
+mkdir -p /app
+useradd --system --home /app --shell /sbin/nologin --comment "expense system user" expense
+echo -e "$TIMESTAMP CREATED APPLICATION $B USER $N"
+curl -o /tmp/backend.tar.gz https://raw.githubusercontent.com/daws-90s/expense-documentation/refs/heads/main/artifacts/expense-backend-v3.tar.gz
+echo -e "$TIMESTAMP $Y EXTRACTING $B FILES $N"
+cd /app
+tar -xzf /tmp/backend.tar.gz --strip-components=1
+echo -e "$TIMESTAMP $Y EXTRACTION $N IS $G SUCCESSFULL $N"
+echo -e "$TIMESTAMP INSTALLING $Y DEPENDENCIES $N"
+npm install
+if [ $? -eq 0 ]; then
+echo -e "$TIMESTAMP $Y DEPENDENCIES $N INSTALLED $G SUCCESSFULLY $N"
+else
+echo -e "$TIMESTAMP $Y DEPENDENCIES $N NOT INSTALLED [$R ERROR $N]"
+exit 1
+fi
+echo -e "$TIMESTAMP $Y LOADING $B DATABASE $N SCHEMA"
+rm -r -f /etc/systemd/system/backend.service
+mv backend.service /etc/systemd/system/
+echo -e "$TIMESTAMP INSTALLING $B MYSQL $N"
+ dnf install mysql -y &>> $LOGS_FILE
+mysql -h db.vishnuyatham.online -u root -pExpenseApp@1 < /app/schema/backend.sql
+echo -e "$TIMESTAMP CHECKING $B SYSTEM $Y SERVICES $N"
+systemctl daemon-reload
+systemctl enable backend
+systemctl start backend
+
