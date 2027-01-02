@@ -65,7 +65,7 @@ systemctl start backend
 curl http://localhost:8080/health
 #VERFICTAION
 echo -e "$TIMESTAMP CONNECTING TO $B MYSQL $N"
-if mysql -h db.vishnuyatham.online -u root -p >> "$LOGS_FILE" 2>&1 <<'SQL'
+if mysql -h db.vishnuyatham.online -u root -pExpenseApp@1 >> "$LOGS_FILE" 2>&1 <<'SQL'
 SHOW DATABASES;
 
 USE transactions;
