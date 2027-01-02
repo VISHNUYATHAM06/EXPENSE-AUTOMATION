@@ -21,10 +21,15 @@ else
     echo -e "$TIMESTAMP RUN THIS SCRIPT IN $R ROOT $N ACCESS"
     exit 1
 fi
+dnf list installed nodejs &>> $LOGS_FILE
+if [ $? -ne 0 ]; then
 echo -e "$TIMESTAMP INSTALLING $B NODEJS $Y VERSION $N :20 "
 dnf module disable nodejs -y &>> $LOGS_FILE
 dnf module enable nodejs:20 -y &>> $LOGS_FILE
 dnf install nodejs -y &>> $LOGS_FILE
+else
+    echo -e "$TIMESTAMP $Y NODEJS $B v-20 $N ALREADY $G INSTALLED $N"
+fi
 node -v
 echo -e "$TIMESTAMP $B NODEJS $Y INSTALLED $G SUCCESSFULLY $N"
 
@@ -45,7 +50,7 @@ echo -e "$TIMESTAMP $Y DEPENDENCIES $N NOT INSTALLED [$R ERROR $N]"
 exit 1
 fi
 echo -e "$TIMESTAMP $Y LOADING $B DATABASE $N SCHEMA"
-rm -r -f /etc/systemd/system/backend.service
+sudo rm -r -f /etc/systemd/system/backend.service
 cd /home/ec2-user/EXPENSE-AUTOMATION/ || exit 1
 sudo mv backend.service /etc/systemd/system/backend.service
 cd /app
