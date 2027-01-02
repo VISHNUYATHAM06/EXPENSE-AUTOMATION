@@ -36,13 +36,13 @@ echo -e "$TIMESTAMP $B NODEJS $Y INSTALLED $G SUCCESSFULLY $N"
 mkdir -p /app
 useradd --system --home /app --shell /sbin/nologin --comment "expense system user" expense
 echo -e "$TIMESTAMP CREATED APPLICATION $B USER $N"
-curl -o /tmp/backend.tar.gz https://raw.githubusercontent.com/daws-90s/expense-documentation/refs/heads/main/artifacts/expense-backend-v3.tar.gz
+curl -o /tmp/backend.tar.gz https://raw.githubusercontent.com/daws-90s/expense-documentation/refs/heads/main/artifacts/expense-backend-v3.tar.gz &>> $LOGS_FILE
 echo -e "$TIMESTAMP $Y EXTRACTING $B FILES $N"
 cd /app
-tar -xzf /tmp/backend.tar.gz --strip-components=1
+tar -xzf /tmp/backend.tar.gz --strip-components=1 &>> $LOGS_FILE
 echo -e "$TIMESTAMP $Y EXTRACTION $N IS $G SUCCESSFULL $N"
 echo -e "$TIMESTAMP INSTALLING $Y DEPENDENCIES $N"
-npm install
+npm install &>> $LOGS_FILE
 if [ $? -eq 0 ]; then
 echo -e "$TIMESTAMP $Y DEPENDENCIES $N INSTALLED $G SUCCESSFULLY $N"
 else
