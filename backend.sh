@@ -63,3 +63,19 @@ systemctl enable backend
 systemctl start backend
 
 curl http://localhost:8080/health
+#VERFICTAION
+echo -e "$TIMESTAMP CONNECTING TO $B MYSQL $N"
+mysql -h db.vishnuyatham.online -u root -pExpenseApp@1 &>> $LOGS_FILE
+echo -e "$TIMESTAMP $G CONNECTED $N"
+SHOW DATABASES; &>> $LOGS_FILE
+USE transactions; &>> $LOGS_FILE
+SHOW TABLES; &>> $LOGS_FILE
+DESCRIBE transactions; &>> $LOGS_FILE
+SELECT * FROM transactions; 
+exit
+
+if [ $? -eq 0 ]; then
+echo -e "$TIMESTAMP $Y BACKEND $N IS $Y RUNNING $G SUCCCESSFULLY $N"
+else 
+echo -e "$TIMESTAMP MAY BE SOME $R ERRORS $Y CHECK $LOGSFILE $N"
+fi
