@@ -65,14 +65,23 @@ systemctl start backend
 curl http://localhost:8080/health
 #VERFICTAION
 echo -e "$TIMESTAMP CONNECTING TO $B MYSQL $N"
-mysql -h db.vishnuyatham.online -u root -pExpenseApp@1 &>> $LOGS_FILE
-echo -e "$TIMESTAMP $G CONNECTED $N"
-SHOW DATABASES; &>> $LOGS_FILE
-USE transactions; &>> $LOGS_FILE
-SHOW TABLES; &>> $LOGS_FILE
-DESCRIBE transactions; &>> $LOGS_FILE
-SELECT * FROM transactions; 
-exit
+if mysql -h db.vishnuyatham.online -u root -p >> "$LOGS_FILE" 2>&1 <<'SQL'
+SHOW DATABASES;
+
+USE transactions;
+
+SHOW TABLES;
+
+DESCRIBE transactions;
+
+SELECT * FROM transactions LIMIT 20;
+SQL
+then
+    echo -e "$TIMESTAMP MYSQL CONNECTED SUCCESSFULLY"
+else
+    echo -e "$TIMESTAMP MYSQL CONNECTION OR QUERY FAILED"
+    exit 1
+fi
 
 if [ $? -eq 0 ]; then
 echo -e "$TIMESTAMP $Y BACKEND $N IS $Y RUNNING $G SUCCCESSFULLY $N"
