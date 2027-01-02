@@ -11,6 +11,10 @@ Y="\e[33m"
 B="\e[34m"
 N="\e[0m"
 
+cd /home/ec2-user/
+mkdir -p shell_logs
+cd /home/ec2-user/EXPENSE-AUTOMATION/ || exit 1
+
 if [ $USERID -eq 0 ]; then
     echo -e "$TIMESTAMP $B SCRIPT $N IS $Y RUNNING $N"
 else
